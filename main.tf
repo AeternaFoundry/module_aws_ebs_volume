@@ -16,5 +16,14 @@ resource "aws_ebs_volume" "ebs_volumes" {
   throughput                 = each.value.throughput
   type                       = each.value.type
   volume_initialization_rate = each.value.volume_initialization_rate
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

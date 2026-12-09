@@ -18,6 +18,10 @@ Optional:
     - throughput
     - type
     - volume_initialization_rate
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +40,11 @@ EOT
     throughput                 = optional(number)
     type                       = optional(string)
     volume_initialization_rate = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
